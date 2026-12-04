@@ -115,8 +115,6 @@ Ledtrådar står under **Ledtråd**. Försök först utan dem.
 - [ ] Loggen innehåller `Chattserver körs på port 3000`.
 
 **Svara på:** Varför har `chattserver` ingen portmappning i `docker compose ps`, medan klienterna har `8081->80`?
-**Svar:**
-Klineterna har ports på docker för compose ger dem ports medan chattserver inte får en port.
 
 ### Övning 2: Följ ett meddelande
 

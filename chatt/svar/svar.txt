@@ -1,0 +1,22 @@
+uppgift 1:
+Klineterna har ports på docker för compose ger dem ports medan chattserver inte får en port.
+uppgift 2:
+Bilden finns någonstans tror jag
+uppgift 3:
+
+uppgift 4:
+uppgift 5:
+uppgift 6:
+uppgift 7:
+uppgift 8:
+uppgift 9:
+uppgift 10:
+uppgift 11:
+uppgift 12:
+uppgift 13:
+uppgift 14:
+uppgift 15:
+uppgift 16:
+uppgift 17:
+uppgift 18:
+uppgift 19:
