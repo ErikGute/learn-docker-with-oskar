@@ -1,7 +1,11 @@
 uppgift 1:
 Klineterna har ports på docker för compose ger dem ports medan chattserver inte får en port.
 uppgift 2:
-Bilden finns någonstans tror jag
+Bilderna finns någonstans, tror jag.
+server.js skickar medelandet från webläsaren.
+package.json skickar medelandet till servern
+server.js skickar medelandet till alla Klineterna.
+
 uppgift 3:
 
 uppgift 4:
