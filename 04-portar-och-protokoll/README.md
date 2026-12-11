@@ -51,11 +51,7 @@ nslookup example.com
 
 Datorn frågar en **DNS-server** vilken IP-adress namnet har.
 
-<<<<<<< HEAD
-- **Fråga 9:** Skriv en IPv4-adress som `nslookup` gav för `example.com`.
-=======
 - **Fråga 7:** Skriv en IPv4-adress som `nslookup` gav för `example.com`.
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 ---
 
@@ -75,13 +71,8 @@ Rader som börjar med `>` skickade curl. Rader som börjar med `<` kom tillbaka 
 < Content-Type: text/html
 ```
 
-<<<<<<< HEAD
-- **Fråga 7:** Vilken **metod** använde curl?
-- **Fråga 8:** Vilken statuskod betyder att sidan **inte finns**? (Prova `curl.exe -I http://example.com/finns-inte`.)
-=======
 - **Fråga 8:** Vilken **metod** använde curl?
 - **Fråga 9:** Vilken statuskod betyder att sidan **inte finns**? (Prova `curl.exe -I http://example.com/finns-inte`.)
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 Starta nu en nginx-container (som i övning 02) och titta på dess headers:
 
@@ -103,11 +94,7 @@ docker run --rm --network container:webb alpine sh -c "printf 'GET / HTTP/1.1\r\
 `--network container:webb` betyder att den nya containern delar `webb`s nätverk, så `localhost` är nginx.
 `\r\n` är radslut, och en tom rad avslutar förfrågan.
 
-<<<<<<< HEAD
-- **Fråga 13:** Vad står på den **första raden** i svaret?
-=======
 - **Fråga 11:** Vad står på den **första raden** i svaret?
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 ## Del F: Lyssnande portar och WebSocket
 
@@ -124,20 +111,12 @@ Get-NetTCPConnection -LocalPort 8080
 En WebSocket (som chatten använder i övning 11) börjar som en vanlig HTTP-förfrågan som ber om att få
 **byta protokoll**. Läs avsnittet om WebSocket i guiden.
 
-<<<<<<< HEAD
-- **Fråga 11:** Vilken statuskod svarar servern när bytet till WebSocket lyckas?
-=======
 - **Fråga 13:** Vilken statuskod svarar servern när bytet till WebSocket lyckas?
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 Städa: `docker rm -f webb`
 
 ---
 
-<<<<<<< HEAD
-✅ **Klar när** Kursappen visar 13/13 för övning 04.
-=======
 ✅ **Klar när** Kursappen visar 13/13 för övning 04. Testa själv innan du pushar: `.\testa.cmd 04`
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 ➡️ Nästa: [Övning 05: Egen hemsida med volym](../05-egen-hemsida-volym/)

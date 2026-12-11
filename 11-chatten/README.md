@@ -27,11 +27,6 @@ Vissa chattövningar ändrar du tillbaka efteråt (t.ex. 10, 13 och 14). De kont
 | 8 | 18 | Servern loggar `Ansluten. Antal: …` |
 | 9 | 19 | En ny klient får de tidigare meddelandena |
 | 10–13 | 4, 12, 13, sabotage 3 | Frågorna i `svar.txt` |
-<<<<<<< HEAD
-
-Kontrollen startar en egen kopia av chatten (utan portar), så din egen chatt påverkas inte.
-
-=======
 | 14 | 2 | Bilden `bilder/chattovning-02-websocket.png` finns |
 | 15 | 2 | Bilden `bilder/chattovning-02-meddelandets-vag.png` finns |
 
@@ -48,7 +43,6 @@ Chattövning 2 ber om två bilder. Spara dem i mappen [`bilder`](bilder/README.m
 
 Hur du tar och sparar ett skärmklipp: [Bilder och skärmklipp](../guider/sa-jobbar-du.md#bilder-och-skärmklipp).
 
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 ## Frågor i svar.txt
 
 - **Fråga 1** (chattövning 4): Vem översätter namnet `chattserver` till en IP-adress?
@@ -58,10 +52,6 @@ Hur du tar och sparar ett skärmklipp: [Bilder och skärmklipp](../guider/sa-job
 
 ---
 
-<<<<<<< HEAD
-✅ **Klar när** Kursappen visar 13/13 för övning 11.
-=======
 ✅ **Klar när** Kursappen visar 15/15 för övning 11. Testa själv innan du pushar: `.\testa.cmd 11`
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 ➡️ Nästa: [Övning 12: Egna emojis i chatten](../12-egna-emojis/)

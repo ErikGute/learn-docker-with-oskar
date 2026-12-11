@@ -80,10 +80,6 @@ råkar hamna i imagen.
 
 ---
 
-<<<<<<< HEAD
-✅ **Klar när** Kursappen visar 7/7 för övning 06. Städa: `docker rm -f minwebb`
-=======
 ✅ **Klar när** Kursappen visar 7/7 för övning 06. Testa själv innan du pushar: `.\testa.cmd 06` Städa: `docker rm -f minwebb`
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 ➡️ Nästa: [Övning 07: Titta in i containern](../07-inuti-containern/)

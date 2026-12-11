@@ -47,11 +47,7 @@ Mer om varför: [Git och GitHub](git-och-github.md).
 Kursappen är **din egen**. Den skickar ingenting till läraren. Läraren ser bara det som är pushat till GitHub.
 
 Installera den en gång med **`installera.cmd`** i repomappen. Sedan startar du **Kursappen Docker** från Start-menyn,
-<<<<<<< HEAD
-och den öppnas på **http://localhost:5283**. Den behöver Python och Docker Desktop.
-=======
-och den öppnas på **http://localhost:5283**. Den behöver Docker Desktop. Python hämtar `installera.cmd` åt dig.
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
+och den öppnas på **http://localhost:5283**. Den körs i Docker, så den behöver bara Docker Desktop.
 När läraren uppdaterar Kursappen (och du har hämtat med `git pull`) startar den om av sig själv.
 
 > När Kursappen kontrollerar en övning startar den **egna, tillfälliga kopior** av dina containrar, utan portar och med andra namn.
@@ -65,18 +61,11 @@ Första gången en övning med en ny image kontrolleras tar det längre tid, eft
 
 1. Starta **Docker Desktop** och **Kursappen Docker** från Start-menyn.
 2. Öppna PowerShell i repomappen: `cd C:\github-repos\learn-docker-with-oskar`
-<<<<<<< HEAD
-3. Hämta nytt från läraren: `git pull --no-rebase --no-edit upstream main`
-4. Läs **guiden** som övningen hänvisar till, sedan övningens **README**.
-5. Gör uppgifterna. Spara. Titta i Kursappen.
-6. Spara en version och skicka in:
-=======
 3. Hämta nytt från läraren: `.\uppdatera.cmd` (använd inte Sync fork på GitHub)
 4. Läs **guiden** som övningen hänvisar till, sedan övningens **README**.
 5. Gör uppgifterna. Spara. Titta i Kursappen.
 6. Testa själv: `.\testa.cmd 05` (byt 05 mot övningens nummer). Samma kontroller som autorättningen.
 7. Spara en version och skicka in:
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
    ```powershell
    git add .
    git commit -m "Gjort övning 05 uppgift 1-4"
@@ -90,11 +79,6 @@ Första gången en övning med en ny image kontrolleras tar det längre tid, eft
 | **Svar** | Skriv svaret i övningens `svar.txt`, efter `Fråga N:` på samma rad | `Fråga 3: 255.255.255.192` |
 | **Filer** | Skriv eller ändra filerna som README säger | `Dockerfile`, `compose.yaml`, `chatt/server/server.js` |
 | **Python-funktioner** | Skriv koden i funktionerna, kör `python prova.py` och se `RÄTT` | `natverk.py` i övning 17 |
-<<<<<<< HEAD
-
-Kommandon i `svar.txt` skrivs på **en** rad. Räknefrågor: skriv **bara** svaret, utan förklaring.
-
-=======
 | **Bilder** | Ta ett skärmklipp och spara det i övningens mapp `bilder`, med exakt det namn som README säger | `11-chatten/bilder/chattovning-02-websocket.png` |
 
 Kommandon i `svar.txt` skrivs på **en** rad. Räknefrågor: skriv **bara** svaret, utan förklaring.
@@ -128,16 +112,12 @@ Bilder får vara högst 5 MB.
 
 > Kontrollera i Kursappen att bilden blev grön. Står det *Spara bilden som …*: jämför namnet tecken för tecken.
 
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 ## Rättningen
 
 | Var | När | Visar |
 |---|---|---|
 | **Kursappen** | Varje gång du sparar | Alla uppgifter, med förklaring när något inte är rätt |
-<<<<<<< HEAD
-=======
 | **`.\testa.cmd 05`** | När du kör det | Samma sak i terminalen. Bra innan du pushar |
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 | **GitHub Actions** | Varje gång du pushar | Samma kontroller. Fliken **Actions** i din fork |
 | **Läraren** | När du (eller Kursappen) har pushat | Hur långt du har kommit på GitHub |
 

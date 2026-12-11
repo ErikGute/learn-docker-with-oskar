@@ -15,8 +15,6 @@ on:
 permissions:
   contents: read
   statuses: write
-<<<<<<< HEAD
-=======
   checks: write   # detaljerna (varje uppgift med meddelande) till lärarpanelen
 
 # Kursappen pushar ofta. Kommer en ny push medan rättningen körs avbryts den gamla,
@@ -24,7 +22,6 @@ permissions:
 concurrency:
   group: autorattning-${{ github.ref }}
   cancel-in-progress: true
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 jobs:
   kontrollera:
@@ -62,8 +59,6 @@ jobs:
               -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
               > /dev/null || echo "Kunde inte sätta status $namn (påverkar inte rättningen)."
           done
-<<<<<<< HEAD
-=======
 
       - name: Detaljer till läraren (varje uppgift med meddelande)
         if: always()
@@ -72,4 +67,3 @@ jobs:
         run: |
           python3 verktyg/kontroll/kontroll.py --detaljer resultat.json > detaljer.json && \
             python3 .github/scripts/publicera_detaljer.py detaljer.json || echo "Inga detaljer (påverkar inte rättningen)."
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563

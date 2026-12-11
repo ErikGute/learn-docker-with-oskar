@@ -31,11 +31,7 @@ docker compose up -d --build
 | A | Chattservern visar egna mätvärden på `/metrics` | 1–4 |
 | B | Prometheus hämtar från servern och nginx, och larmar | 5–7 |
 | C | En dashboard i Grafana | 8 |
-<<<<<<< HEAD
-| D | Belastningstester och slutsatser i [`slutsatser.md`](slutsatser.md) | 9–10 |
-=======
 | D | Belastningstester, bilder och slutsatser i [`slutsatser.md`](slutsatser.md) | 9–11 |
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 ---
 
@@ -205,8 +201,6 @@ docker stats --no-stream
 
 *(Heter containern något annat? Se `docker compose ps -a`.)*
 
-<<<<<<< HEAD
-=======
 ### Uppgift 11: Bilder från Grafana
 
 Ta ett skärmklipp av dashboarden **Chatten** under varje scenario och spara dem i mappen [`bilder`](bilder/README.md):
@@ -220,7 +214,6 @@ Ta ett skärmklipp av dashboarden **Chatten** under varje scenario och spara dem
 Bilderna visas i `slutsatser.md` med raderna `![Scenario A](bilder/scenario-a.png)` osv., som redan finns i mallen.
 Kontrollen ser att alla tre bilderna finns. Hur du tar skärmklipp: [Bilder och skärmklipp](../guider/sa-jobbar-du.md#bilder-och-skärmklipp).
 
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 ### Uppgift 9 och 10: Slutsatser
 
 Svara på de sju frågorna i [`slutsatser.md`](slutsatser.md), med egna ord och **dina egna siffror**.
@@ -238,11 +231,7 @@ Autorättningen kontrollerar att alla frågor är besvarade och att varje svar h
 
 ---
 
-<<<<<<< HEAD
-✅ **Klar när** Kursappen visar 10/10 för övning 16.
-=======
 ✅ **Klar när** Kursappen visar 11/11 för övning 16. Testa själv innan du pushar: `.\testa.cmd 16`
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 ### Bonus
 

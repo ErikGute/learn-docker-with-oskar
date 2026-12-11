@@ -239,11 +239,7 @@ namn.value = localStorage.getItem('namn') ?? '';
 
 ---
 
-<<<<<<< HEAD
-✅ **Klar när** Kursappen visar 12/12 för övning 13.
-=======
 ✅ **Klar när** Kursappen visar 12/12 för övning 13. Testa själv innan du pushar: `.\testa.cmd 13`
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 ### Bonus
 

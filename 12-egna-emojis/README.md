@@ -299,11 +299,7 @@ Vad hade hänt om du hade använt en **bind mount** (en mapp på din dator) i st
 
 ---
 
-<<<<<<< HEAD
-✅ **Klar när** Kursappen visar 10/10 för övning 12.
-=======
 ✅ **Klar när** Kursappen visar 10/10 för övning 12. Testa själv innan du pushar: `.\testa.cmd 12`
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 ### Bonus
 

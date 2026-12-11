@@ -2,12 +2,10 @@
 
   - bevakar elevens filer och kör kontrollerna för den övning som ändrats
   - visar resultatet på http://localhost:5283 och uppdateras av sig själv
-  - hittar lärarpanelen i klassrummet, skickar progressionen dit och tar emot exit tickets
-<<<<<<< HEAD
-=======
+  - visar kursens innehåll (README, guider och övningar) så att det är lätt att läsa och hitta
+  - är bara elevens egen: den skickar ingenting till läraren (läraren ser det som är pushat till GitHub)
   - sparar (commit) och pushar elevens arbete av sig själv, så att autorättningen och läraren
     ser progressionen utan att eleven behöver komma ihåg att pusha
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 Installera:  installera.cmd i repots rotmapp (ikon i Start-menyn och på skrivbordet)
 Kör direkt:  dashboard.cmd i repots rotmapp
@@ -21,14 +19,9 @@ själv), eftersom de måste kunna nå de testcontainrar de startar.
 Elevens inställningar sparas i %APPDATA%\\KursappenDocker (macOS/Linux: ~/.config/KursappenDocker).
 Bara Pythons standardbibliotek används.
 
-<<<<<<< HEAD
-Val:  --inte-oppna   öppna inte webbläsaren
-      --bygg         bygg bara kontroll-imagen (används av installera.cmd)
-=======
 Val:  --inte-oppna   öppna inte webbläsaren (används när appen startar med Windows)
       --bygg         bygg bara kontroll-imagen (används av installera.cmd)
       --testa 05 06  kör kontrollerna en gång och skriv resultatet (används av testa.cmd)
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 """
 import hashlib
 import importlib
@@ -138,13 +131,9 @@ class Installningar:
         self.spara()
 
     def spara(self):
-<<<<<<< HEAD
-        skriv_json(self.FIL, {"id": self.id, "namn": self.namn, "lararpanel": self.lararpanel})
-=======
         d = las_json(self.FIL, {})
         d.update({"id": self.id, "namn": self.namn, "lararpanel": self.lararpanel})
         skriv_json(self.FIL, d)
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 
 def git_config():
@@ -360,16 +349,11 @@ class Kontrollerare:
                 r = {"tester": [], "avbrutna": {nr: "Kontrollen kunde inte köras: " + " ".join(ut.strip().splitlines()[-2:])[:300]}}
         gammalt = self.resultat.get(nr, {})
         if nr in r.get("avbrutna", {}):
-<<<<<<< HEAD
-            # Docker är inte igång e.d.: behåll senaste resultat, men visa varför
-            self.resultat[nr] = {**gammalt, "avbruten": r["avbrutna"][nr], "tid": time.strftime("%H:%M")}
-=======
             # Docker är inte igång e.d.: det som kunde kontrolleras gäller, resten behåller förra resultatet
             forra = {x["namn"]: x for x in gammalt.get("tester", [])}
             tester = [forra.get(x["namn"], x) if x["meddelande"].startswith("⏸") else x for x in r["tester"]]
             self.resultat[nr] = {**gammalt, "tester": tester or gammalt.get("tester", []),
                                  "avbruten": r["avbrutna"][nr], "tid": time.strftime("%H:%M")}
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
         else:
             self.resultat[nr] = {"tester": r["tester"], "avbruten": None, "tid": time.strftime("%H:%M"), "signatur": sig}
         skriv_json(self.CACHE, self.resultat)
@@ -390,12 +374,8 @@ class Kontrollerare:
                              "tid": r.get("tid"), "avbruten": r.get("avbruten"), "tester": tester,
                              "kors": self.kor == nr, "iKo": nr in self.ko})
         return {"elev": elevnamn(), "git": git_lage(), "docker": self.docker_ok, "godkanda": g_alla, "totalt": t_alla,
-<<<<<<< HEAD
-                "nasta": nasta, "ovningar": ovningar, "kor": self.kor, "nyVersion": ny_version()}
-=======
                 "nasta": nasta, "ovningar": ovningar, "kor": self.kor, "nyVersion": ny_version(),
                 "autopush": AUTOPUSH.lage()}
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
     def meddela(self):
         HANDELSER.skicka("status", self.status())
@@ -438,11 +418,8 @@ def bevaka():
                 if re.match(r"^\d\d-", n):
                     nummer.add(n[:2])
                 nummer.update(BEROENDEN.get(n, []))
-<<<<<<< HEAD
-=======
             if andrade:
                 AUTOPUSH.andrat()
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
             if nummer:
                 time.sleep(1.2)  # vänta tills eleven har sparat klart
                 KONTROLL.kolla(sorted(nummer))
@@ -450,8 +427,6 @@ def bevaka():
         time.sleep(2)
 
 
-<<<<<<< HEAD
-=======
 # --------------------------------------------------------------------------- autopush
 
 # Filer som läraren äger: efter en hämtning är de alltid exakt lärarens version (elevens svar och kod rörs inte)
@@ -604,7 +579,6 @@ class Autopush:
 AUTOPUSH = Autopush()
 
 
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 # --------------------------------------------------------------------------- lärarpanelen
 
 class Lararkoppling:
@@ -859,8 +833,6 @@ class Webb(BaseHTTPRequestHandler):
             HANDELSER.bort(q)
 
 
-<<<<<<< HEAD
-=======
 def autostart():
     """Lägger Kursappen i Windows autostart (en gång), så att den alltid är igång och kan pusha."""
     if os.name != "nt" or las_json(Installningar.FIL, {}).get("autostart") is False:
@@ -884,7 +856,52 @@ def autostart():
         pass
 
 
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
+FILTYPER = {".md": "text/markdown; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+            ".gif": "image/gif", ".webp": "image/webp", ".svg": "image/svg+xml",
+            **{e: "text/plain; charset=utf-8" for e in (".txt", ".py", ".yaml", ".yml", ".conf", ".json", ".js", ".html",
+                                                        ".css", ".sh", ".cmd", ".ps1", ".ini", ".toml", "")}}
+
+
+def rubrik(fil, standard):
+    """Första raden som börjar med '# ' i en markdown-fil."""
+    try:
+        with open(fil, encoding="utf-8", errors="replace") as f:
+            for rad in f:
+                if rad.startswith("# "):
+                    return rad[2:].strip()
+    except OSError:
+        pass
+    return standard
+
+
+def innehall():
+    """Kursens innehåll för läsningen i appen: README, guider och övningar i ordning."""
+    guider = []
+    gmapp = os.path.join(KURS, "guider")
+    if os.path.isdir(gmapp):
+        # Samma ordning som i guider/README.md, resten i bokstavsordning
+        try:
+            with open(os.path.join(gmapp, "README.md"), encoding="utf-8") as f:
+                ordning = re.findall(r"\(([\w-]+\.md)\)", f.read())
+        except OSError:
+            ordning = []
+        for namn in sorted(os.listdir(gmapp), key=lambda n: (ordning.index(n) if n in ordning else 999, n)):
+            if namn.endswith(".md") and namn != "README.md":
+                guider.append({"fil": f"guider/{namn}", "titel": rubrik(os.path.join(gmapp, namn), namn[:-3])})
+    ovningar = []
+    for nr, mapp, namn in KONTROLL.ovningar():
+        readme = f"{mapp}/README.md"
+        ovningar.append({"nr": nr, "mapp": mapp, "namn": namn,
+                         "readme": readme if os.path.isfile(os.path.join(KURS, readme)) else None})
+    extra = []
+    if os.path.isfile(os.path.join(KURS, "chatt", "README.md")):
+        extra.append({"fil": "chatt/README.md", "titel": "Chatten (övningarna i chatt/)"})
+    for fil in ("COMMANDS.md",):
+        if os.path.isfile(os.path.join(KURS, fil)):
+            extra.append({"fil": fil, "titel": rubrik(os.path.join(KURS, fil), fil)})
+    return {"readme": "README.md", "guider": guider, "ovningar": ovningar, "extra": extra}
+
+
 def redan_igang():
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{PORT}/api/status", timeout=1) as r:
@@ -910,8 +927,8 @@ def lamna_over_till_docker():
 
 def main():
     adress = f"http://localhost:{PORT}/"
-<<<<<<< HEAD
-=======
+    if os.name == "nt" and not I_DOCKER and "--testa" not in sys.argv and lamna_over_till_docker():
+        return
     if "--testa" in sys.argv:
         # Samma kontroller som Kursappen och autorättningen på GitHub, en gång, i terminalen
         nummer = [a for a in sys.argv[sys.argv.index("--testa") + 1:] if not a.startswith("--")]
@@ -925,7 +942,6 @@ def main():
         print("Kontrollerar " + (", ".join(f"övning {n}" for n in nummer) if nummer else "alla övningar") + " ...\n")
         sys.exit(subprocess.call(["docker", "run", "--rm", "-v", f"{KURS}:/kurs", "-v", "/var/run/docker.sock:/var/run/docker.sock",
                                   kontrollimage(), "python", "/kurs/verktyg/kontroll/kontroll.py", *nummer]))
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
     if "--bygg" in sys.argv:
         fel = bygg_kontrollimage(visa=True)
         if fel:
@@ -952,12 +968,9 @@ def main():
     print("Låt det här fönstret vara öppet. Stäng det för att avsluta appen.")
     threading.Thread(target=KONTROLL.arbeta, daemon=True).start()
     threading.Thread(target=bevaka, daemon=True).start()
-    threading.Thread(target=LARARE.loop, daemon=True).start()
-<<<<<<< HEAD
-=======
-    threading.Thread(target=AUTOPUSH.loop, daemon=True).start()
-    threading.Thread(target=autostart, daemon=True).start()
->>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
+    if not I_DOCKER:
+        threading.Thread(target=AUTOPUSH.loop, daemon=True).start()
+        threading.Thread(target=autostart, daemon=True).start()
     # Kontrollera de övningar som har ändrats sedan förra gången appen körde (eller aldrig har kontrollerats)
     KONTROLL.kolla([nr for nr, mapp, _ in KONTROLL.ovningar()
                     if KONTROLL.resultat.get(nr, {}).get("signatur") != signatur(mapp) or KONTROLL.resultat.get(nr, {}).get("avbruten")])
