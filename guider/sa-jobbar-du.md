@@ -45,7 +45,11 @@ Mer om varför: [Git och GitHub](git-och-github.md).
 - tar emot lärarens **exit tickets** (korta quiz)
 
 Installera den en gång med **`installera.cmd`** i repomappen. Sedan startar du **Kursappen Docker** från Start-menyn,
+<<<<<<< HEAD
 och den öppnas på **http://localhost:5283**. Den behöver Python och Docker Desktop.
+=======
+och den öppnas på **http://localhost:5283**. Den behöver Docker Desktop. Python hämtar `installera.cmd` åt dig.
+>>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 När läraren uppdaterar Kursappen (och du har hämtat med `git pull`) startar den om av sig själv.
 
 > När Kursappen kontrollerar en övning startar den **egna, tillfälliga kopior** av dina containrar, utan portar och med andra namn.
@@ -59,10 +63,18 @@ Första gången en övning med en ny image kontrolleras tar det längre tid, eft
 
 1. Starta **Docker Desktop** och **Kursappen Docker** från Start-menyn.
 2. Öppna PowerShell i repomappen: `cd C:\github-repos\learn-docker-with-oskar`
+<<<<<<< HEAD
 3. Hämta nytt från läraren: `git pull --no-rebase --no-edit upstream main`
 4. Läs **guiden** som övningen hänvisar till, sedan övningens **README**.
 5. Gör uppgifterna. Spara. Titta i Kursappen.
 6. Spara en version och skicka in:
+=======
+3. Hämta nytt från läraren: `.\uppdatera.cmd` (använd inte Sync fork på GitHub)
+4. Läs **guiden** som övningen hänvisar till, sedan övningens **README**.
+5. Gör uppgifterna. Spara. Titta i Kursappen.
+6. Testa själv: `.\testa.cmd 05` (byt 05 mot övningens nummer). Samma kontroller som autorättningen.
+7. Spara en version och skicka in:
+>>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
    ```powershell
    git add .
    git commit -m "Gjort övning 05 uppgift 1-4"
@@ -76,14 +88,54 @@ Första gången en övning med en ny image kontrolleras tar det längre tid, eft
 | **Svar** | Skriv svaret i övningens `svar.txt`, efter `Fråga N:` på samma rad | `Fråga 3: 255.255.255.192` |
 | **Filer** | Skriv eller ändra filerna som README säger | `Dockerfile`, `compose.yaml`, `chatt/server/server.js` |
 | **Python-funktioner** | Skriv koden i funktionerna, kör `python prova.py` och se `RÄTT` | `natverk.py` i övning 17 |
+<<<<<<< HEAD
 
 Kommandon i `svar.txt` skrivs på **en** rad. Räknefrågor: skriv **bara** svaret, utan förklaring.
 
+=======
+| **Bilder** | Ta ett skärmklipp och spara det i övningens mapp `bilder`, med exakt det namn som README säger | `11-chatten/bilder/chattovning-02-websocket.png` |
+
+Kommandon i `svar.txt` skrivs på **en** rad. Räknefrågor: skriv **bara** svaret, utan förklaring.
+
+## Bilder och skärmklipp
+
+Vissa uppgifter ber om en bild: ett skärmklipp eller ett foto av en ritning. Kontrollen ser att bilden finns.
+
+**Var:** i mappen `bilder` i **övningens** mapp, t.ex. `11-chatten/bilder/`. Där finns en `README.md` som listar exakt vilka bilder som ska finnas.
+
+**Namn:** exakt det namn som står i övningen, med **små bokstäver**, **bindestreck** och **utan å, ä, ö och mellanslag**.
+Slutet ska vara `.png` eller `.jpg`.
+
+| Rätt | Fel |
+|---|---|
+| `chattovning-02-websocket.png` | `Skärmbild 2026-12-04 141233.png` |
+| `scenario-a.png` | `Scenario A.PNG` eller `scenario_a.png` |
+
+**Så tar du ett skärmklipp i Windows:**
+
+1. Tryck **Windows + Shift + S** och dra en ruta runt det du vill ha med.
+2. Klicka på notisen som dyker upp nere till höger. **Klippverktyget** öppnas.
+3. Klicka på **Spara** (eller Ctrl + S). Gå till övningens mapp `bilder`, skriv namnet, och välj **PNG**.
+
+Har bilden redan sparats någon annanstans (t.ex. i *Bilder → Skärmbilder*), flytta den i Utforskaren och byt namn med **F2**.
+
+**Foto av en ritning:** fotografera med mobilen, skicka bilden till datorn och spara den som `.jpg` med rätt namn.
+Bilder får vara högst 5 MB.
+
+**Skicka in:** bilderna följer med som vanligt: `git add .`, `git commit` och `git push`.
+
+> Kontrollera i Kursappen att bilden blev grön. Står det *Spara bilden som …*: jämför namnet tecken för tecken.
+
+>>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 ## Rättningen
 
 | Var | När | Visar |
 |---|---|---|
 | **Kursappen** | Varje gång du sparar | Alla uppgifter, med förklaring när något inte är rätt |
+<<<<<<< HEAD
+=======
+| **`.\testa.cmd 05`** | När du kör det | Samma sak i terminalen. Bra innan du pushar |
+>>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 | **GitHub Actions** | Varje gång du pushar | Samma kontroller. Fliken **Actions** i din fork |
 | **Lärarpanelen** | När du pushar, och live i klassrummet | Hur långt du har kommit (aldrig dina filer) |
 

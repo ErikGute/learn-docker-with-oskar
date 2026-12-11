@@ -6,17 +6,31 @@
 Skriv dina svar under varje fråga, med egna ord. Använd **siffror från dina egna mätningar** (Grafana,
 Prometheus och belastningsverktygets utskrift). Varje svar ska vara minst 25 ord.
 Raderna som börjar med `>` är instruktioner. Du kan låta dem stå kvar.
+<<<<<<< HEAD
+=======
+Bilderna sparar du i mappen `bilder` (se `bilder/README.md`). De syns här när de finns.
+>>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 ### Fråga 1: Scenario A, 10 klienter
 > Vad visade Grafana för antal anslutna, meddelanden in per sekund och meddelanden ut per sekund?
 > Räkna ut vad du förväntade dig (10 klienter × 6 meddelanden per minut) och jämför.
 
+<<<<<<< HEAD
+=======
+![Scenario A](bilder/scenario-a.png)
+
+>>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 
 ### Fråga 2: Scenario B, 100 klienter
 > Samma siffror som i fråga 1. Hur många gånger fler meddelanden gick UT jämfört med IN, i A och i B?
 > Förklara varför förhållandet ändras när antalet klienter ökar.
 
+<<<<<<< HEAD
+=======
+![Scenario B](bilder/scenario-b.png)
+
+>>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 
 ### Fråga 3: Minnet
@@ -28,6 +42,11 @@ Raderna som börjar med `>` är instruktioner. Du kan låta dem stå kvar.
 > Öka antalet klienter tills chatten slutar fungera. Vid ungefär hur många hände det, och vad hände?
 > Vad visade docker compose ps, loggarna, Grafana och larmet ChattservernNere?
 
+<<<<<<< HEAD
+=======
+![Scenario C](bilder/scenario-c.png)
+
+>>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 
 ### Fråga 5: Svarstiden

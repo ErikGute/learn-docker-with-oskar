@@ -92,12 +92,22 @@ docker rm namnpåcontainer
 | Kommando | Gör |
 |---|---|
 | Ikonen **Kursappen Docker** | Starta Kursappen (http://localhost:5283) |
+<<<<<<< HEAD
+=======
+| `.\testa.cmd 05` | Testa övning 05 med samma kontroller som autorättningen (`.\testa.cmd` = alla) |
+>>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 | `.\installera.cmd` | Installera Kursappen: ikon i Start-menyn och på skrivbordet |
 | `.\dashboard.cmd` | Starta Kursappen utan att installera, med ett fönster som visar vad den gör |
 | `.\avinstallera.cmd` | Ta bort Kursappen (din kod påverkas inte) |
 | `git status` | Vad har ändrats? |
 | `git add .` → `git commit -m "..."` → `git push` | Spara och skicka in |
+<<<<<<< HEAD
 | `git pull --no-rebase --no-edit upstream main` | Hämta nytt från läraren |
+=======
+| `.\uppdatera.cmd` | Hämta nytt från läraren, dina svar vinner vid krock |
+| `git pull --no-rebase --no-edit -X ours upstream main` | Samma sak för hand |
+| `git merge --abort` | Avbryt en merge som har fastnat i `CONFLICT` |
+>>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
 
 ## Python
 

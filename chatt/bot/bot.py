@@ -4,7 +4,12 @@ Boten är en egen tjänst i chatt/compose.yaml. Den ansluter till chattservern
 med WebSocket, precis som webbsidan, och svarar på kommandon.
 Vad den svarar bestämmer du i kommandon.py.
 
+<<<<<<< HEAD
 Prova utan Docker (när chatten kör, med  pip install websockets):
+=======
+Prova utan Docker (när chatten kör). Kräver en vanlig Python-installation med  pip install websockets.
+Med kursens egen Python (från installera.cmd) finns inte pip: kör boten i Docker i stället.
+>>>>>>> 748ecaa82a27bbbd39f951a6a4e738e67a4cf563
     set CHATT_URL=ws://localhost:8081/ws        (PowerShell: $env:CHATT_URL="ws://localhost:8081/ws")
     python bot.py
 """
